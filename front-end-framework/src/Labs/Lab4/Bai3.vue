@@ -40,6 +40,18 @@ id="bookCategory"
 <option value="5">Phát triển bản thân</option>
 </select>
 </div>
+<div class="mb-3">
+<label for="bookQuantity" class="form-label">Số lượng</label>
+<input
+type="number"
+:value="bookQuantity"
+@input="bookQuantity = $event.target.value"
+class="form-control"
+id="bookQuantity"
+placeholder="Nhập số lượng"
+@keyup.enter.prevent="addBook"
+/>
+</div>
 <button type="submit" class="btn btn-primary">Thêm sách</button>
 </form>
 <div v-if="books.length" class="mt-4">

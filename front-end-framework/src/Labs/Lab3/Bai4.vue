@@ -35,7 +35,7 @@ class="product-template"
 </template>
 <script setup>
 import { reactive, computed, ref } from "vue";
-const selectedCategory = ref(""); // Lọc theo danh mục
+const selectedCategory = ref(""); 
 const products = reactive([
 {
 id: 1,
