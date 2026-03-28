@@ -1,6 +1,6 @@
 <template>
   <div class="container mt-4">
-    <h2>{{ isEditing ? 'Cập nhật sách' : 'Thêm sách mới vào thư viện' }}</h2>
+    <h2>{{ isEditing ? "Cập nhật sách" : "Thêm sách mới vào thư viện" }}</h2>
     <form @submit.prevent="isEditing ? updateBook() : addBook()">
       <div class="mb-3">
         <label for="bookTitle" class="form-label">Tiêu đề</label>
@@ -24,11 +24,7 @@
       </div>
       <div class="mb-3">
         <label for="bookCategory" class="form-label">Thể loại</label>
-        <select
-          v-model="bookCategory"
-          class="form-select"
-          id="bookCategory"
-        >
+        <select v-model="bookCategory" class="form-select" id="bookCategory">
           <option value="" disabled>Chọn thể loại</option>
           <option value="1">Tiểu thuyết</option>
           <option value="2">Phi hư cấu</option>
@@ -48,9 +44,14 @@
         />
       </div>
       <button type="submit" class="btn btn-primary">
-        {{ isEditing ? 'Cập nhật sách' : 'Thêm sách' }}
+        {{ isEditing ? "Cập nhật sách" : "Thêm sách" }}
       </button>
-      <button v-if="isEditing" type="button" @click="cancelEdit" class="btn btn-secondary ms-2">
+      <button
+        v-if="isEditing"
+        type="button"
+        @click="cancelEdit"
+        class="btn btn-secondary ms-2"
+      >
         Hủy
       </button>
     </form>
@@ -69,7 +70,9 @@
             <p>Số lượng: {{ book.quantity }}</p>
           </div>
           <div>
-            <button @click="editBook(book)" class="btn btn-warning me-2">Sửa</button>
+            <button @click="editBook(book)" class="btn btn-warning me-2">
+              Sửa
+            </button>
             <button @click="deleteBook(book.id)" class="btn btn-danger">
               Xóa
             </button>
@@ -95,7 +98,7 @@ const categories = {
   4: "Lịch sử",
   5: "Phát triển bản thân",
 };
-const addBook = () => { // This function now only handles adding new books
+const addBook = () => {
   if (
     !bookTitle.value ||
     !bookAuthor.value ||
@@ -112,7 +115,7 @@ const addBook = () => { // This function now only handles adding new books
     quantity: bookQuantity.value,
   };
   books.value.push(newBook);
-  clearForm(); // Use clearForm to reset fields
+  clearForm();
 };
 const deleteBook = (id) => {
   if (confirm("Bạn có chắc chắn muốn xóa sách này không?")) {
@@ -126,8 +129,8 @@ const editBook = (book) => {
     (key) => categories[key] === book.category,
   );
   bookQuantity.value = book.quantity;
-  isEditing.value = true; // Set editing state to true
-  editingBookId.value = book.id; // Store the ID of the book being edited
+  isEditing.value = true;
+  editingBookId.value = book.id;
 };
 const cancelEdit = () => {
   clearForm();
@@ -153,6 +156,6 @@ const updateBook = () => {
       quantity: bookQuantity.value,
     };
   }
-  clearForm(); // Reset form and editing state after update
+  clearForm();
 };
 </script>
